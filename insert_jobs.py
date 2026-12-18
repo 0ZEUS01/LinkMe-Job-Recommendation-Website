@@ -1,12 +1,13 @@
+import os
 import pandas as pd
 import mysql.connector
 
 # Database connection details
 db_config = {
-    'user': 'root',
-    'password': '',
-    'host': 'localhost',
-    'database': 'LinkMe'
+    'host': os.getenv('MYSQL_HOST', 'localhost'),
+    'user': os.environ['MYSQL_USER'],
+    'password': os.environ['MYSQL_PASSWORD'],
+    'database': os.getenv('MYSQL_DB', 'LinkMe'),
 }
 
 # Connect to the MySQL database

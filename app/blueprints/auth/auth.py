@@ -208,7 +208,7 @@ def recover_password():
             session['email'] = email
             session['last_code_time'] = time.time()
             
-            msg = Message('Password Recovery', sender='linkme.pfa@gmail.com', recipients=[email])
+            msg = Message('Password Recovery', recipients=[email])
             msg.body = f'Your verification code is {verification_code}. This is a message from LinkMe team.'
             mail.send(msg)
             

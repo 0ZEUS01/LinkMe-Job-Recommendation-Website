@@ -1,3 +1,4 @@
+import os
 from flask import Flask
 from flask_mysqldb import MySQL
 from flask_mail import Mail
@@ -20,19 +21,22 @@ def create_app():
     app.register_blueprint(home_blueprint)
     app.register_blueprint(admin_blueprint)
     
-    app.config['SECRET_KEY'] = 'your_secret_key'
-    app.config['MYSQL_HOST'] = 'localhost'
-    app.config['MYSQL_USER'] = 'root'
-    app.config['MYSQL_PASSWORD'] = ''
-    app.config['MYSQL_DB'] = 'LinkMe' 
-    app.config['UPLOAD_FOLDER'] = 'C:/Users/Yahya/Desktop/LinkMe/app/blueprints/profile/static/uploads'
+    app.config['SECRET_KEY'] = os.environ['SECRET_KEY']
+    app.config['MYSQL_HOST'] = os.getenv('MYSQL_HOST', 'localhost')
+    app.config['MYSQL_USER'] = os.environ['MYSQL_USER']
+    app.config['MYSQL_PASSWORD'] = os.environ['MYSQL_PASSWORD']
+    app.config['MYSQL_DB'] = os.getenv('MYSQL_DB', 'LinkMe')
+    app.config['UPLOAD_FOLDER'] = os.path.join(
+        app.root_path, 'blueprints', 'profile', 'static', 'uploads'
+    )
+    os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
     app.config['MAIL_SERVER'] = 'smtp.gmail.com'
     app.config['MAIL_PORT'] = 587
     app.config['MAIL_USE_TLS'] = True
     app.config['MAIL_USE_SSL'] = False
-    app.config['MAIL_USERNAME'] = 'linkme.pfa@gmail.com'
-    app.config['MAIL_PASSWORD'] = 'xnlu tiba ewyn dgzc'#'WeAreLinkMeTeam'  
-    app.config['MAIL_DEFAULT_SENDER'] = ('LinkMe Team', 'linkme.pfa@gmail.com')
+    app.config['MAIL_USERNAME'] = os.getenv('MAIL_USERNAME')
+    app.config['MAIL_PASSWORD'] = os.getenv('MAIL_PASSWORD')
+    app.config['MAIL_DEFAULT_SENDER'] = ('LinkMe Team', app.config['MAIL_USERNAME'])
 
     mail.init_app(app)
     

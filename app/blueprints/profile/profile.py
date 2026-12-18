@@ -11,9 +11,6 @@ profile_blueprint = Blueprint('profile_blueprint', __name__, static_folder='stat
 
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
 
-# Update UPLOAD_FOLDER to the desired path
-UPLOAD_FOLDER = 'C:/Users/Yahya/Desktop/LinkMe/app/blueprints/profile/static/uploads'
-profile_blueprint.config = {'UPLOAD_FOLDER': UPLOAD_FOLDER}
 
 def get_countries():
     cursor = current_app.mysql.connection.cursor(MySQLdb.cursors.DictCursor)
